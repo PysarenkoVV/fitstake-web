@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FitStake" />
+    <title>FitStake</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      // По file:// браузер блокирует ES-модули и камеру — иначе была бы просто чёрная страница.
+      if (location.protocol === "file:") {
+        document.getElementById("app").innerHTML = `
+          <div style="padding:32px;display:grid;gap:14px;text-align:center;min-height:100dvh;place-content:center">
+            <div style="font-size:60px">🔌</div>
+            <h1 style="font-size:22px">Нужен локальный сервер</h1>
+            <p style="color:rgba(255,255,255,.55);line-height:1.5">
+              Открой терминал в папке <code>MyChallengeWeb</code> и запусти:
+            </p>
+            <code style="background:#171717;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:15px">
+              python3 -m http.server 8000
+            </code>
+            <p style="color:rgba(255,255,255,.55)">
+              Потом открой <a href="http://localhost:8000" style="color:#ff5e1f">localhost:8000</a>
+            </p>
+          </div>`;
+      }
+    </script>
+    <script>
+      // PWA-кэш: по file:// service worker недоступен, а на https/localhost включаем.
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+      }
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

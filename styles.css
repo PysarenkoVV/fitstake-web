@@ -1,0 +1,198 @@
+:root {
+  --bg: #0a0a0a;
+  --card: #171717;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #ff5e1f;
+  --money: #36d96b;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.55);
+  --red: #ff453a;
+  --display: "Helvetica Neue", "Arial Narrow", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.4 system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  /* Нативное ощущение с домашнего экрана: без выделения текста,
+     без двойного тапа-зума и без серой вспышки при нажатии. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+#app { max-width: 520px; margin: 0 auto; min-height: 100dvh; }
+
+/* ---------- типографика ---------- */
+.display { font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; }
+.label { font-family: var(--mono); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; color: var(--text-2); }
+.money { font-family: var(--mono); font-weight: 800; font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-2); }
+.accent { color: var(--accent); }
+.green { color: var(--money); }
+.red { color: var(--red); }
+
+/* ---------- каркас ---------- */
+/* Отступы сверху с запасом под Dynamic Island (standalone-режим PWA). */
+.screen { padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 14px; }
+.page-title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 34px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; }
+.top-actions { display: flex; gap: 8px; }
+
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid rgba(255, 94, 31, 0.5);
+  color: var(--accent); font-size: 18px;
+  display: grid; place-items: center;
+}
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.card.accent-border { border-color: rgba(255, 94, 31, 0.4); }
+.card.money-border { border-color: rgba(54, 217, 107, 0.4); }
+.card.link { display: block; width: 100%; text-align: left; }
+
+.bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.25s; }
+.bar > i.green { background: var(--money); }
+
+.btn {
+  width: 100%; padding: 16px; border-radius: 14px;
+  background: var(--accent); color: #000;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn:active { opacity: 0.75; }
+.btn.green { background: var(--money); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+.badge { font-family: var(--mono); font-size: 11px; text-transform: uppercase; padding: 4px 8px; border-radius: 99px; border: 1px solid; }
+
+.row { display: flex; align-items: center; gap: 10px; }
+.row.between { justify-content: space-between; }
+.spread { display: flex; align-items: flex-end; justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: 3px; }
+.meta { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--text-2); }
+hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+
+/* ---------- вкладки ---------- */
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; background: rgba(12, 12, 12, 0.94);
+  border-top: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button { flex: 1; padding: 10px 0 12px; display: grid; gap: 3px; place-items: center; color: var(--text-2); }
+.tabbar button.on { color: var(--accent); }
+.tabbar .tab-icon { font-size: 20px; line-height: 1; }
+.tabbar .tab-name { font-family: var(--mono); font-size: 10px; text-transform: uppercase; }
+
+/* ---------- крупные счётчики ---------- */
+.hero { display: grid; gap: 8px; place-items: center; padding: 24px 16px; text-align: center; }
+.hero .value { font-family: var(--mono); font-weight: 800; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero .value.accent { color: var(--accent); }
+
+/* ---------- таблица лидеров ---------- */
+.lb { display: flex; flex-direction: column; gap: 14px; }
+.lb-row { display: flex; align-items: center; gap: 12px; }
+.lb-row.out { opacity: 0.45; }
+.rank { width: 28px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+.avatar { width: 32px; height: 32px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.lb-body { flex: 1; display: grid; gap: 6px; min-width: 0; }
+.lb-name { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-name.me { color: var(--accent); font-weight: 700; }
+.lb-score { font-family: var(--mono); font-weight: 800; font-size: 14px; }
+
+/* ---------- онбординг ---------- */
+.onb { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(8px + env(safe-area-inset-top)) 20px calc(12px + env(safe-area-inset-bottom)); gap: 12px; }
+.onb-head { display: flex; align-items: center; gap: 14px; }
+.onb-head .bar { flex: 1; }
+.onb-back { width: 32px; font-size: 20px; }
+.onb-back[hidden] { visibility: hidden; display: block; }
+.onb-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 12px 4px; }
+.onb-title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 30px; }
+.onb-hero { text-align: center; display: grid; gap: 14px; place-items: center; }
+.onb-flame { font-size: 72px; line-height: 1; }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
+.option.on { border-color: var(--accent); }
+.option .mark { color: var(--text-2); font-size: 18px; }
+.option.on .mark { color: var(--accent); }
+.option-title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 19px; }
+
+.wheel { width: 100%; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: var(--mono); font-size: 22px; text-align: center; -webkit-appearance: none; appearance: none; }
+.text-input { width: 100%; padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 18px; }
+.text-input::placeholder { color: var(--text-2); }
+
+/* ---------- сессия с камерой ---------- */
+.session { position: fixed; inset: 0; background: #000; z-index: 50; overflow: hidden; }
+.session video, .session canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.session-ui { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 20px calc(12px + env(safe-area-inset-bottom)); }
+/* ✕ один слева, управление столбиком справа (стиль Stories), как в iOS-версии. */
+.session-top { display: flex; align-items: flex-start; gap: 10px; }
+.session-side { display: flex; flex-direction: column; gap: 12px; }
+.round {
+  width: 42px; height: 42px; border-radius: 99px;
+  background: rgba(30, 30, 30, 0.45);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  display: grid; place-items: center; font-size: 18px;
+}
+.round.on { color: var(--accent); }
+/* Счётчики внизу: сверху они закрывали человека в кадре. */
+.session-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10px; gap: 4px; pointer-events: none; }
+.count-row { display: flex; align-items: baseline; gap: 8px; }
+.big-count { font-family: var(--display); font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -2px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); font-variant-numeric: tabular-nums; }
+.big-count.down { color: var(--accent); }
+.big-count.done { color: var(--money); }
+.big-target { font-family: var(--mono); font-weight: 800; font-size: 24px; color: rgba(255, 255, 255, 0.5); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.combo-row { display: flex; gap: 34px; justify-content: center; }
+.combo-col { display: grid; gap: 4px; place-items: center; }
+.big-count.combo { font-size: 62px; }
+.combo-target { font-family: var(--mono); font-weight: 800; color: rgba(255, 255, 255, 0.5); }
+/* Подсказка вверху под панелью: внизу она толкала счётчики,
+   по центру закрывала бы человека в кадре. Матовое стекло — глубина. */
+.hint {
+  align-self: center; margin-top: 12px; max-width: 92%;
+  background: rgba(30, 30, 30, 0.45);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-radius: 99px; padding: 10px 16px; font-size: 15px; font-weight: 500; text-align: center;
+}
+.round.rec { color: #ff453a; }
+.session-bottom { display: grid; gap: 10px; justify-items: center; }
+.session-bottom .btn { max-width: 480px; }
+.angle { font-family: var(--mono); font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+
+/* ---------- модалка ---------- */
+.sheet-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 40; display: flex; align-items: flex-end; }
+.sheet { width: 100%; max-width: 520px; margin: 0 auto; background: var(--bg); border-radius: 20px 20px 0 0; border-top: 1px solid var(--border); padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); max-height: 92dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.field { display: grid; gap: 8px; }
+.seg { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+.seg button { flex: 1; padding: 9px 4px; border-radius: 9px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; color: var(--text-2); }
+.seg button.on { background: var(--accent); color: #000; }
+.stepper { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+.stepper button { width: 38px; height: 38px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); font-size: 20px; }
+.stepper span { font-family: var(--mono); font-weight: 800; font-size: 18px; }
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; z-index: 60; font-size: 14px; }
+
+/* ---------- правила ---------- */
+.rules { display: grid; gap: 9px; margin-top: 10px; color: var(--text-2); font-size: 14.5px; line-height: 1.45; }
+
+/* ---------- фото До/После ---------- */
+.ba-slot { flex: 1; display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.ba-frame { position: relative; width: 100%; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; }
+.ba-img { width: 100%; height: 100%; object-fit: cover; filter: blur(16px); transform: scale(1.1); }
+.ba-lock { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 13px; line-height: 1.6; color: #fff; }
+.ba-empty { width: 100%; aspect-ratio: 3/4; border: 1px dashed rgba(255, 255, 255, 0.25); border-radius: 12px; display: grid; place-items: center; text-align: center; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+.join-photo { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; }
