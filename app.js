@@ -4,20 +4,20 @@ import { startSession } from "./pose.js";
 
 const STR = {
   en: {
-    appName: "My Challenge",
-    yours: "Yours", challengesTab: "Challenges", walletTab: "Wallet",
+    appName: "FitStake",
+    yours: "Yours", challengesTab: "Challenges", statsTab: "Stats", profileTab: "Profile",
     yourChallenges: "Your Challenges", allTimeReps: "All-time reps",
     activeChallenges: (n) => `Active challenges: ${n}`,
     doneTodayOf: (a, b) => `Done today: ${a}/${b}`,
     noChallenges: "You're not in any challenge yet. Join one and put some coins on the line.",
-    challenges: "Challenges", practice: "Practice", create: "Create",
+    challenges: "Challenges", create: "Create",
+    createChallenge: "Create Challenge",
+    startTodays: "Start today's workout",
     isPublic: "Public", isPrivate: "Private",
-    repsPerDayShort: (n) => `${n} reps/day`,
     dayOf: (a, b) => `Day ${a} of ${b}`,
     members: (n) => `Members: ${n}`,
     eliminated: (n) => `Eliminated: ${n}`,
     prizePool: "Prize pool", youdWin: "You'd win",
-    doneToday: "Done today",
     challengeTotal: "Challenge total", today: "Today",
     extraReps: "Extra reps",
     doTodays: { pushups: "Do today's push-ups", squats: "Do today's squats" },
@@ -42,6 +42,11 @@ const STR = {
     yesterdayOut: (n) => `Yesterday ${n} dropped out`,
     balance: "Balance", testCurrency: "Test currency — no real money.",
     currency: "Currency",
+    yourData: "Your data", measurements: "Measurements",
+    photosSection: "Before / After photos",
+    noPhotos: "Join a challenge with a BEFORE photo — it will appear here.",
+    dailyActivity: "Daily activity", weeklyVolume: "Weekly volume",
+    scheduleSection: "Schedule",
     startingBalance: "Starting balance", buyInTx: (t) => `Buy-in: ${t}`,
     resetProgress: "Reset all progress",
     resetConfirm: "Delete the profile and all progress?",
@@ -79,28 +84,28 @@ const STR = {
     opensAtFinish: "Opens at the finish",
     finishDay: (n) => `Finish: day ${n}`,
     recordVideo: "Record video",
-    newChallenge: "New challenge", title: "Title", exercise: "Exercise",
+    newChallenge: "New challenge", exercise: "Exercise",
     repsPerDayField: "Reps per day", duration: "Duration (days)",
     missedDays: "Missed days",
     missNames: { never: "None", oneTotal: "1 per challenge", onePerTwoWeeks: "1 per 2 weeks" },
-    buyIn: "Buy-in", publicChallenge: "Public challenge", cancel: "Cancel",
+    buyIn: "Buy-in", publicChallenge: "Public challenge",
     buyInNote: "The buy-in is deducted from your balance right away.",
   },
   ru: {
-    appName: "Мой Челлендж",
-    yours: "Твои", challengesTab: "Челленджи", walletTab: "Кошелёк",
+    appName: "FitStake",
+    yours: "Твои", challengesTab: "Челленджи", statsTab: "Статистика", profileTab: "Профиль",
     yourChallenges: "Твои челленджи", allTimeReps: "Повторов за всё время",
     activeChallenges: (n) => `Активных: ${n}`,
     doneTodayOf: (a, b) => `Сегодня: ${a}/${b}`,
     noChallenges: "Ты пока не в игре. Вступи в челлендж и поставь коины на кон.",
-    challenges: "Челленджи", practice: "Тренировка", create: "Создать",
+    challenges: "Челленджи", create: "Создать",
+    createChallenge: "Создать челлендж",
+    startTodays: "Начать тренировку дня",
     isPublic: "Публичный", isPrivate: "Приватный",
-    repsPerDayShort: (n) => `${n} повторов в день`,
     dayOf: (a, b) => `День ${a} из ${b}`,
     members: (n) => `Участников: ${n}`,
     eliminated: (n) => `Выбыло: ${n}`,
     prizePool: "Призовой фонд", youdWin: "Заберёшь",
-    doneToday: "Сегодня выполнено",
     challengeTotal: "Всего за челлендж", today: "Сегодня",
     extraReps: "Экстра-повторы",
     doTodays: { pushups: "Отжимания за сегодня", squats: "Приседания за сегодня" },
@@ -125,6 +130,11 @@ const STR = {
     yesterdayOut: (n) => `Вчера выбыло: ${n}`,
     balance: "Баланс", testCurrency: "Тестовая валюта — настоящие деньги не участвуют.",
     currency: "Валюта",
+    yourData: "Твои данные", measurements: "Замеры",
+    photosSection: "Фото До / После",
+    noPhotos: "Вступи в челлендж с фото ДО — оно появится здесь.",
+    dailyActivity: "Дневная активность", weeklyVolume: "Недельный объём",
+    scheduleSection: "Расписание",
     startingBalance: "Стартовый баланс", buyInTx: (t) => `Взнос: ${t}`,
     resetProgress: "Сбросить весь прогресс",
     resetConfirm: "Удалить профиль и весь прогресс?",
@@ -162,11 +172,11 @@ const STR = {
     opensAtFinish: "Откроется на финише",
     finishDay: (n) => `Финиш: день ${n}`,
     recordVideo: "Записать видео",
-    newChallenge: "Новый челлендж", title: "Название", exercise: "Упражнение",
+    newChallenge: "Новый челлендж", exercise: "Упражнение",
     repsPerDayField: "Повторов в день", duration: "Длительность (дней)",
     missedDays: "Пропуски дней",
     missNames: { never: "Нельзя", oneTotal: "1 за челлендж", onePerTwoWeeks: "1 в 2 недели" },
-    buyIn: "Взнос", publicChallenge: "Публичный челлендж", cancel: "Отмена",
+    buyIn: "Взнос", publicChallenge: "Публичный челлендж",
     buyInNote: "Взнос сразу списывается с баланса.",
   },
 };
@@ -175,7 +185,8 @@ const t = () => STR[state.lang];
 
 // ============================ состояние ============================
 
-const KEY = "mychallenge.v1";
+const KEY = "mychallenge.v2";
+const OLD_KEY = "mychallenge.v1";
 const SETS_PER_DAY = { beginner: 2, regular: 3, athlete: 4 };
 
 const uid = () => (crypto.randomUUID?.() ?? String(Math.random()).slice(2));
@@ -184,34 +195,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const dailyGoalFor = (level, maxReps) =>
   Math.min(300, Math.max(10, Math.round((maxReps * SETS_PER_DAY[level]) / 10) * 10));
 
-const MOCK_NAMES = ["Vova", "Alex", "Dima", "Masha", "Egor", "Kate", "Leo", "Nastya", "Max", "Ira", "Tim", "Olya", "Den", "Sveta", "Roma"];
-
-function mockParticipants(total, eliminated, othersDone, includeMe, repsPerDay) {
-  const list = [];
-  if (includeMe) list.push({ id: uid(), name: "", isMe: true, out: false, todayReps: 0 });
-  for (let i = 0; i < total - list.length; i++) {
-    const base = MOCK_NAMES[i % MOCK_NAMES.length];
-    const name = i < MOCK_NAMES.length ? base : `${base} ${Math.floor(i / MOCK_NAMES.length) + 1}`;
-    list.push({ id: uid(), name, isMe: false, out: false, todayReps: 0 });
-  }
-  for (let i = list.length - 1, left = eliminated; i >= 0 && left > 0; i--) {
-    if (!list[i].isMe) { list[i].out = true; left--; }
-  }
-  // Выполнившие получают норму плюс немного сверху, остальные — часть нормы.
-  const extras = [0, 35, 10, 20];
-  let done = 0;
-  for (let i = 0; i < list.length; i++) {
-    const p = list[i];
-    if (p.isMe || p.out) continue;
-    if (done < othersDone) {
-      p.todayReps = repsPerDay + Math.floor((repsPerDay * extras[done % extras.length]) / 100);
-      done++;
-    } else {
-      p.todayReps = (i * 37 + 11) % repsPerDay;
-    }
-  }
-  return list;
-}
+const dayKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 const goal = (exercise, repsPerDay) => ({ exercise, repsPerDay });
 
@@ -219,13 +204,15 @@ const challenge = (o) => ({
   id: uid(), goals: [goal("pushups", 50)], missPolicy: "oneTotal", myTodayReps: {}, myTotalReps: 0, shared: false, before: null, ...o,
 });
 
-const mockChallenges = () => [
-  challenge({ title: "100 Push-ups / 30 Days", goals: [goal("pushups", 100)], durationDays: 30, buyIn: 50, isPublic: true, currentDay: 12, yesterdayDropouts: 4, myTotalReps: 1140, participants: mockParticipants(47, 9, 34, true, 100) }),
-  challenge({ title: "Combo 100 + 50", goals: [goal("pushups", 100), goal("squats", 50)], durationDays: 30, buyIn: 75, isPublic: true, currentDay: 3, yesterdayDropouts: 1, myTotalReps: 260, participants: mockParticipants(19, 2, 8, true, 150) }),
-  challenge({ title: "Morning 20", goals: [goal("pushups", 20)], durationDays: 14, buyIn: 20, isPublic: false, missPolicy: "never", currentDay: 3, yesterdayDropouts: 0, myTotalReps: 40, participants: mockParticipants(4, 0, 2, true, 20) }),
-  challenge({ title: "Push-up Sprint 50", goals: [goal("pushups", 50)], durationDays: 7, buyIn: 100, isPublic: true, currentDay: 2, yesterdayDropouts: 1, participants: mockParticipants(23, 2, 11, false, 50) }),
-  challenge({ title: "Squats 100 / Day", goals: [goal("squats", 100)], durationDays: 14, buyIn: 25, isPublic: true, missPolicy: "onePerTwoWeeks", currentDay: 4, yesterdayDropouts: 2, participants: mockParticipants(31, 5, 18, false, 100) }),
-  challenge({ title: "Beginner 10 / Day", goals: [goal("pushups", 10)], durationDays: 21, buyIn: 10, isPublic: true, currentDay: 5, yesterdayDropouts: 3, participants: mockParticipants(156, 12, 96, false, 10) }),
+// Единственный стартовый челлендж — уже вступлен, день 1.
+const defaultChallenges = () => [
+  challenge({
+    title: "Сомнительный Челендж",
+    goals: [goal("pushups", 150), goal("squats", 50)],
+    durationDays: 30, buyIn: 100, isPublic: false,
+    currentDay: 1, yesterdayDropouts: 0,
+    participants: [{ id: uid(), name: "", isMe: true, out: false, todayReps: 0 }],
+  }),
 ];
 
 function freshState() {
@@ -234,10 +221,15 @@ function freshState() {
     onboarded: false,
     profile: { name: "", gender: "male", age: 25, height: 178, weight: 75, level: "regular", maxReps: 15 },
     dailyGoal: 50,
-    balance: 500,
-    transactions: [{ id: uid(), kind: "start", amount: 500 }],
-    totalReps: 1240,
-    challenges: mockChallenges(),
+    balance: 400,
+    transactions: [
+      { id: uid(), kind: "buyIn", title: "Сомнительный Челендж", amount: -100 },
+      { id: uid(), kind: "start", amount: 500 },
+    ],
+    totalReps: 0,
+    challenges: defaultChallenges(),
+    history: [],
+    measurements: [],
     voice: false,
     currencyUSD: true,
     tab: "yours",
@@ -266,6 +258,22 @@ function load() {
     if (saved?.challenges) {
       saved.challenges.forEach(migrateChallenge);
       return { ...freshState(), ...saved };
+    }
+  } catch {}
+  // Хранилище v1: профиль переносим, тестовые челленджи и историю выкидываем.
+  try {
+    const old = JSON.parse(localStorage.getItem(OLD_KEY));
+    if (old?.onboarded) {
+      const fresh = freshState();
+      fresh.lang = old.lang ?? fresh.lang;
+      fresh.onboarded = true;
+      fresh.profile = { ...fresh.profile, ...old.profile };
+      fresh.dailyGoal = old.dailyGoal ?? fresh.dailyGoal;
+      fresh.voice = !!old.voice;
+      fresh.currencyUSD = old.currencyUSD ?? true;
+      fresh.measurements = [{ date: dayKey(), weight: fresh.profile.weight, maxReps: fresh.profile.maxReps }];
+      localStorage.removeItem(OLD_KEY);
+      return fresh;
     }
   } catch {}
   return freshState();
@@ -311,7 +319,9 @@ function curSymbol(code) {
   }
 }
 
-const money = (n) => `${n} ${curSymbol(state.currencyUSD ? "USD" : localCurrency())}`;
+// Символ перед числом + разделители тысяч: $2,350 — как CoinAmount в iOS.
+const money = (n) =>
+  `${curSymbol(state.currencyUSD ? "USD" : localCurrency())}${Number(n).toLocaleString(state.lang === "ru" ? "ru-RU" : "en-US")}`;
 
 // Комбо-хелперы: у челленджа несколько упражнений, каждое со своей нормой.
 const isCombo = (c) => c.goals.length > 1;
@@ -413,6 +423,23 @@ function openJoinSheet(c) {
   });
 }
 
+/// Дневной журнал для «Статистики»: по записи на челлендж в день.
+function log(c, total) {
+  const key = dayKey();
+  let day = state.history.find((h) => h.date === key);
+  if (!day) {
+    day = { date: key, entries: [] };
+    state.history.push(day);
+  }
+  let entry = day.entries.find((en) => en.title === c.title);
+  if (!entry) {
+    entry = { title: c.title, norm: normOf(c), reps: 0 };
+    day.entries.push(entry);
+  }
+  entry.reps += total;
+  entry.norm = normOf(c);
+}
+
 /// counts = { pushups: 12, squats: 5 } — повторы подхода по упражнениям.
 function addReps(c, counts) {
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
@@ -426,6 +453,7 @@ function addReps(c, counts) {
   }
   c.myTotalReps += total;
   mine.todayReps = todayTotal(c);
+  log(c, total);
   save();
 }
 
@@ -438,13 +466,14 @@ function render() {
   if (detailId && byId(detailId)) return renderDetail(byId(detailId));
   detailId = null;
   if (state.tab === "challenges") renderChallengeList();
-  else if (state.tab === "wallet") renderWallet();
+  else if (state.tab === "stats") renderStats();
+  else if (state.tab === "profile") renderProfile();
   else renderYours();
 }
 
 const tabbar = () => `
   <nav class="tabbar">
-    ${[["yours", "🏆", t().yours], ["challenges", "🔥", t().challengesTab], ["wallet", "💰", t().walletTab]]
+    ${[["challenges", "🔥", t().challengesTab], ["yours", "🏆", t().yours], ["stats", "📊", t().statsTab], ["profile", "👤", t().profileTab]]
       .map(([id, icon, name]) => `
         <button data-tab="${id}" class="${state.tab === id ? "on" : ""}">
           <span class="tab-icon">${icon}</span><span class="tab-name">${name}</span>
@@ -454,58 +483,78 @@ const tabbar = () => `
 const bar = (fraction, green) =>
   `<div class="bar"><i class="${green ? "green" : ""}" style="width:${Math.min(100, Math.max(0, fraction * 100))}%"></i></div>`;
 
+/// Точная копия iOS ChallengeCard: без дублей-чипов, «Сегодня» — самое крупное
+/// число, деньги приглушённым изумрудом, ▶ сразу запускает камеру.
 function challengeCard(c) {
   const joined = isJoined(c);
   const done = joined && todayDone(c);
-  const border = !joined ? "" : done ? "money-border" : "accent-border";
-  let statusHTML = "";
-  if (joined) {
-    if (done) statusHTML = `<span class="green">✅ ${t().doneToday}</span>`;
-    else if (todayTotal(c) > 0) statusHTML = `<span class="accent">🔥 ${todayTotal(c)}/${normOf(c)}</span>`;
-    else statusHTML = `<span class="accent">🔥 ${ctaText(c)}</span>`;
-  }
-  const metaHTML = isCombo(c)
-    ? `<span class="accent">${goalsLabel(c)}</span>`
-    : `<span class="accent">${goalsNames(c)}</span><span>${t().repsPerDayShort(normOf(c))}</span>`;
+  const eliminated = c.participants.length - activeOf(c).length;
+
+  const todayRows = !joined ? "" : c.goals.map((g) => {
+    const reps = todayOf(c, g.exercise);
+    const goalDone = reps >= g.repsPerDay;
+    return `
+      <div class="stack" style="gap:5px">
+        <div class="row between" style="align-items:baseline">
+          <span class="label">${t().exercises[g.exercise]}</span>
+          <span class="money ${goalDone ? "green" : ""}" style="font-size:28px">${reps} / ${g.repsPerDay}</span>
+        </div>
+        ${bar(reps / g.repsPerDay, goalDone)}
+      </div>`;
+  }).join("");
+
+  const moneyRow = joined
+    ? `<div class="spread">
+        <div class="stack"><span class="label">${t().challengeTotal}</span><span class="money" style="font-size:20px">${c.myTotalReps}</span></div>
+        <div class="stack" style="align-items:flex-end"><span class="label">${t().prizePool}</span><span class="money green" style="font-size:16px">${money(potOf(c))}</span></div>
+      </div>`
+    : `<div class="spread">
+        <div class="stack"><span class="label">${t().prizePool}</span><span class="money green" style="font-size:26px">${money(potOf(c))}</span></div>
+        <div class="stack" style="align-items:flex-end"><span class="label">${t().youdWin}</span><span class="money" style="font-size:20px">${money(payoutOf(c))}</span></div>
+      </div>`;
+
   return `
-  <button class="card link ${border}" data-open="${c.id}">
-    <div class="row between" style="align-items:flex-start">
-      <span class="display" style="font-size:21px">${esc(c.title)}</span>
-      <span class="badge" style="color:${c.isPublic ? "var(--accent)" : "#b06cff"};border-color:${c.isPublic ? "rgba(255,94,31,.5)" : "rgba(176,108,255,.5)"}">
+  <div class="card link ${done ? "money-border" : ""}" data-open="${c.id}" role="button" tabindex="0">
+    <div class="row between" style="align-items:flex-start;gap:10px">
+      <span class="card-title">${esc(c.title)}</span>
+      <span class="badge" style="color:${c.isPublic ? "var(--text-2)" : "#b06cff"};border-color:${c.isPublic ? "rgba(255,255,255,.25)" : "rgba(176,108,255,.5)"}">
         ${c.isPublic ? t().isPublic : t().isPrivate}
       </span>
     </div>
-    <div class="meta" style="margin:10px 0">
-      ${metaHTML}
-      <span>${t().dayOf(c.currentDay, c.durationDays)}</span>
+    <div class="row between" style="margin-top:12px">
+      ${joined ? "<span></span>" : `<span class="label">${goalsLabel(c)}</span>`}
+      <span class="label">${t().dayOf(c.currentDay, c.durationDays)}</span>
     </div>
-    ${bar(c.currentDay / c.durationDays)}
-    <div class="spread" style="margin-top:12px">
-      <div class="stack"><span class="label">${t().prizePool}</span><span class="money green" style="font-size:24px">${money(potOf(c))}</span></div>
-      <div class="stack" style="align-items:flex-end"><span class="label">${t().youdWin}</span><span class="money" style="font-size:19px">${money(payoutOf(c))}</span></div>
+    <div style="margin-top:10px">${bar(c.currentDay / c.durationDays)}</div>
+    ${joined ? `<div class="stack" style="gap:12px;margin-top:14px">${todayRows}</div>` : ""}
+    <div style="margin-top:14px">${moneyRow}</div>
+    <hr style="margin:14px 0 0" />
+    <div class="row between" style="margin-top:12px">
+      <span class="meta">
+        <span>${t().members(c.participants.length)}</span>
+        ${eliminated ? `<span class="red">${t().eliminated(eliminated)}</span>` : ""}
+      </span>
+      ${joined && !done ? `<button class="play-btn" data-session="${c.id}" aria-label="Play">▶</button>` : ""}
     </div>
-    <hr style="margin:12px 0" />
-    <div class="meta row between">
-      <span>${t().members(c.participants.length)}${c.participants.length - activeOf(c).length ? ` · <span class="red">${t().eliminated(c.participants.length - activeOf(c).length)}</span>` : ""}</span>
-      <span>${statusHTML}</span>
-    </div>
-  </button>`;
+  </div>`;
 }
 
 function renderYours() {
   const mine = state.challenges.filter(isJoined);
   const done = mine.filter(todayDone).length;
+  const nextUp = mine.find((c) => !todayDone(c));
   app.innerHTML = `
     <div class="screen">
       <div class="top"><h1 class="page-title">${t().yourChallenges}</h1>${langButton()}</div>
-      <div class="card accent-border hero">
+      <div class="card hero">
         <span class="label">${t().allTimeReps}</span>
         <span class="value">${state.totalReps}</span>
-        ${mine.length ? `<div class="meta accent" style="justify-content:center">
+        ${mine.length ? `<div class="meta" style="justify-content:center">
           <span>${t().activeChallenges(mine.length)}</span>
-          <span class="${done === mine.length ? "green" : "accent"}">${t().doneTodayOf(done, mine.length)}</span>
+          <span class="${done === mine.length ? "green" : ""}">${t().doneTodayOf(done, mine.length)}</span>
         </div>` : ""}
       </div>
+      ${nextUp ? `<button class="btn" data-session="${nextUp.id}">▶ ${t().startTodays}</button>` : ""}
       ${mine.length
         ? mine.map(challengeCard).join("")
         : `<div class="card hero"><span class="onb-flame">🔥</span><span class="muted">${t().noChallenges}</span></div>`}
@@ -520,23 +569,131 @@ function renderChallengeList() {
         <h1 class="page-title">${t().challenges}</h1>
         <div class="top-actions">
           ${langButton()}
-          <button class="icon-btn" data-practice title="${t().practice}">📷</button>
-          <button class="icon-btn" data-create title="${t().create}">+</button>
+          <button class="create-pill" data-create>＋ ${t().create}</button>
         </div>
       </div>
       ${state.challenges.map(challengeCard).join("")}
+      <button class="btn" data-create>${t().createChallenge}</button>
     </div>
     ${tabbar()}`;
 }
 
-function renderWallet() {
+/// Статистика, как в iOS StatsView: недельный объём, дневная активность, журнал.
+function renderStats() {
+  const days = [...Array(30)].map((_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (29 - i));
+    return dayKey(d);
+  });
+  const reps = days.map((k) => state.history.find((h) => h.date === k)?.entries.reduce((s, e) => s + e.reps, 0) ?? 0);
+  const maxDay = Math.max(...reps, 1);
+  const bars = reps.map((v, i) => {
+    const h = Math.max(Math.round((v / maxDay) * 78), 2);
+    return `<rect x="${i * 10 + 2}" y="${96 - h}" width="6" height="${h}" rx="2" fill="${v ? "url(#dg)" : "rgba(255,255,255,.07)"}"/>`;
+  }).join("");
+
+  // Последние 4 полные недели (28 дней из 30).
+  const weeks = [0, 1, 2, 3].map((w) => reps.slice(2 + w * 7, 9 + w * 7).reduce((a, b) => a + b, 0));
+  const maxWeek = Math.max(...weeks, 1);
+  const pts = weeks.map((v, i) => [15 + i * 90, Math.round(88 - (v / maxWeek) * 66)]);
+  const line = pts.map((p) => p.join(",")).join(" ");
+
+  const mine = state.challenges.filter(isJoined);
+  const todayRows = mine.map((c) => {
+    const done = todayDone(c);
+    return `<div class="row between"><span style="font-size:14px">${esc(c.title)}</span>
+      <span class="money ${done ? "green" : ""}" style="font-size:14px">${todayTotal(c)} / ${normOf(c)}${done ? " ✓" : ""}</span></div>`;
+  }).join("");
+  const past = [...state.history].filter((h) => h.date !== dayKey()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+  const pastHTML = past.map((h) => `
+    <div class="card stack" style="gap:10px">
+      <span class="badge" style="align-self:flex-start;color:var(--text-2);border-color:var(--border)">${h.date}</span>
+      ${h.entries.map((en) => `<div class="row between"><span style="font-size:14px">${esc(en.title)}</span>
+        <span class="money ${en.reps >= en.norm ? "green" : ""}" style="font-size:14px">${en.reps} / ${en.norm}</span></div>`).join("")}
+    </div>`).join("");
+
   app.innerHTML = `
     <div class="screen">
-      <div class="top"><h1 class="page-title">${t().walletTab}</h1>${langButton()}</div>
-      <div class="card money-border hero">
-        <span class="label">${t().balance}</span>
-        <span class="value green">${money(state.balance)}</span>
-        <span class="label" style="letter-spacing:0">${t().testCurrency}</span>
+      <div class="top"><h1 class="page-title">${t().statsTab}</h1>${langButton()}</div>
+      <div class="card">
+        <span class="label">${t().weeklyVolume}</span>
+        <svg viewBox="0 0 300 100" style="width:100%;margin-top:10px;display:block">
+          <line x1="0" y1="90" x2="300" y2="90" stroke="rgba(255,255,255,.08)"/>
+          <polygon points="15,90 ${line} 285,90" fill="rgba(77,194,128,.16)"/>
+          <polyline points="${line}" fill="none" stroke="var(--money)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          ${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--money)"/>`).join("")}
+        </svg>
+      </div>
+      <div class="card">
+        <span class="label">${t().dailyActivity}</span>
+        <svg viewBox="0 0 300 100" style="width:100%;margin-top:10px;display:block">
+          <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--accent)"/>
+            <stop offset="1" stop-color="var(--accent)" stop-opacity=".2"/>
+          </linearGradient></defs>
+          <line x1="0" y1="96" x2="300" y2="96" stroke="rgba(255,255,255,.08)"/>
+          ${bars}
+        </svg>
+      </div>
+      ${mine.length ? `<span class="label">${t().today}</span>
+      <div class="card stack" style="gap:10px">${todayRows}</div>` : ""}
+      ${pastHTML}
+    </div>
+    ${tabbar()}`;
+}
+
+const PROF_LIMITS = { age: [14, 80], height: [120, 220], weight: [35, 180], maxReps: [1, 120] };
+
+/// Профиль вместо Кошелька, как в iOS: данные, замеры, фото, баланс внизу.
+function renderProfile() {
+  const p = state.profile;
+  const numRow = (label, field) => `
+    <div class="stepper">
+      <span class="stepper-label">${label}</span>
+      <button data-prof="${field}:-1">−</button>
+      <input class="nr-input" type="number" inputmode="numeric" data-prof-input="${field}" value="${p[field]}" />
+      <button data-prof="${field}:1">+</button>
+    </div>`;
+  const segRow = (field, items) => `<div class="seg">${items
+    .map(([v, l]) => `<button data-profset="${field}:${v}" class="${p[field] === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  const withPhoto = state.challenges.filter((c) => isJoined(c) && c.before?.photo);
+
+  app.innerHTML = `
+    <div class="screen">
+      <div class="top"><h1 class="page-title">${t().profileTab}</h1>${langButton()}</div>
+      <span class="label">${t().yourData}</span>
+      <div class="card stack" style="gap:10px">
+        ${segRow("gender", [["male", t().male], ["female", t().female], ["other", t().other]])}
+        ${numRow(t().age, "age")}
+        ${numRow(t().height, "height")}
+        ${numRow(t().weight, "weight")}
+        ${numRow(t().maxRepsShort, "maxReps")}
+        ${segRow("level", ["beginner", "regular", "athlete"].map((l) => [l, t().levels[l]]))}
+        <div class="row between" style="margin-top:2px">
+          <span class="label">${t().dailyGoal}</span>
+          <span class="money" style="font-size:18px">${state.dailyGoal}</span>
+        </div>
+      </div>
+      <span class="label">${t().measurements}</span>
+      <div class="card stack" style="gap:12px">
+        ${state.measurements.length ? state.measurements.map((m) => `
+          <div class="row between">
+            <span class="muted" style="font-size:13px">${m.date}</span>
+            <span style="font-weight:600">${t().kg(m.weight)} · ${m.maxReps}</span>
+          </div>`).join("") : `<span class="muted" style="font-size:14px">—</span>`}
+      </div>
+      <span class="label">${t().photosSection}</span>
+      ${withPhoto.length ? `<div class="photo-grid">${withPhoto.map((c) => `
+        <div class="ba-slot">
+          <div class="ba-frame"><img src="${c.before.photo}" class="ba-img" alt="" />
+            <div class="ba-lock">🔒<br>${t().opensAtFinish}</div></div>
+          <span class="label" style="letter-spacing:0">${esc(c.title)}</span>
+        </div>`).join("")}</div>`
+      : `<div class="card"><span class="muted" style="font-size:14px">${t().noPhotos}</span></div>`}
+      <span class="label">${t().balance}</span>
+      <div class="card hero">
+        <span class="value green" style="font-size:44px">${money(state.balance)}</span>
+        <span class="muted" style="font-size:12px">${t().testCurrency}</span>
       </div>
       ${localCurrency() !== "USD" ? `
       <div class="card row between">
@@ -550,7 +707,7 @@ function renderWallet() {
         ${state.transactions.map((tx, i) => `
           <div class="row between" style="padding:12px 0">
             <span>${tx.kind === "start" ? t().startingBalance : t().buyInTx(esc(tx.title))}</span>
-            <span class="money ${tx.amount > 0 ? "green" : "red"}">${tx.amount > 0 ? "+" : ""}${money(tx.amount)}</span>
+            <span class="money ${tx.amount > 0 ? "green" : "red"}">${tx.amount > 0 ? "+" : "−"}${money(Math.abs(tx.amount))}</span>
           </div>
           ${i < state.transactions.length - 1 ? "<hr />" : ""}`).join("")}
       </div>
@@ -593,7 +750,7 @@ function leaderboard(c) {
   const hidden = ranked.length - top.length - (meBelow ? 1 : 0);
   return `
     <div class="card lb">
-      <span class="label accent">${t().leaderboard}</span>
+      <span class="label">${t().leaderboard}</span>
       ${top.map((p, i) => leaderRow(p, i + 1, norm)).join("")}
       ${hidden > 0 ? `<span class="label">${t().more(hidden)}</span>` : ""}
       ${meBelow ? `<hr />${leaderRow(me(c), myRank, norm)}` : ""}
@@ -615,7 +772,7 @@ function renderDetail(c) {
       </div>
       <div style="margin:14px 0">${bar(c.currentDay / c.durationDays)}</div>
       <div class="meta">
-        <span class="accent">${goalsNames(c)}</span>
+        <span>${goalsNames(c)}</span>
         <span>${t().dayOf(c.currentDay, c.durationDays)}</span>
         <span>${t().members(c.participants.length)}</span>
       </div>
@@ -624,7 +781,7 @@ function renderDetail(c) {
   // Полный свод правил: норма, подходы, камера, срок, пропуски, взнос.
   const rulesCard = `
     <div class="card">
-      <span class="label accent">${t().rules}</span>
+      <span class="label">${t().rules}</span>
       <div class="rules">
         <div>🔥 ${t().rulesEvery} <b style="color:#fff">${goalsLabel(c)}</b></div>
         <div>📊 ${t().rulesSets}</div>
@@ -650,7 +807,7 @@ function renderDetail(c) {
   // Фото ДО замылено до финиша; рядом пустой слот под ПОСЛЕ.
   const beforeAfterCard = c.before?.photo ? `
     <div class="card">
-      <span class="label accent">${t().beforeAfter}</span>
+      <span class="label">${t().beforeAfter}</span>
       <div class="row" style="gap:12px;margin-top:12px;align-items:stretch">
         <div class="ba-slot">
           <div class="ba-frame"><img src="${c.before.photo}" class="ba-img" alt="" />
@@ -665,18 +822,18 @@ function renderDetail(c) {
     </div>` : "";
 
   const joinedTop = `
-    <div class="card accent-border hero">
+    <div class="card hero">
       <span class="label">${t().challengeTotal}</span>
       <span class="value">${c.myTotalReps}</span>
-      <span class="label accent">${goalsNames(c)}</span>
+      <span class="label">${goalsNames(c)}</span>
     </div>
-    <div class="card ${done ? "money-border" : "accent-border"}">
+    <div class="card ${done ? "money-border" : ""}">
       ${isCombo(c) ? `<div class="label" style="margin-bottom:12px">${t().today}</div>` : ""}
       ${todayRows}
     </div>
     ${cta}
     ${potCard}
-    <div class="card accent-border">
+    <div class="card">
       <div style="font-weight:700">🔥 ${t().socialDone(doneTodayCount(c), activeOf(c).length)}</div>
       ${c.yesterdayDropouts ? `<div style="font-weight:700;margin-top:8px">💀 ${t().yesterdayOut(c.yesterdayDropouts)}</div>` : ""}
     </div>
@@ -689,7 +846,7 @@ function renderDetail(c) {
     <div class="screen">
       <div class="top">
         <button class="icon-btn" data-back>←</button>
-        <span class="display" style="font-size:18px;flex:1;text-align:center">${esc(c.title)}</span>
+        <span class="card-title" style="font-size:18px;flex:1;text-align:center">${esc(c.title)}</span>
         <button class="icon-btn" data-share="${c.id}" title="${t().share}">↗</button>
       </div>
       ${joined ? joinedTop : `${potCard}${cta}${rulesCard}${leaderboard(c)}`}
@@ -757,7 +914,7 @@ function renderOnboarding() {
     default:
       body = `<div class="onb-hero">
         <span class="label">${t().dailyGoal}</span>
-        <span class="money accent" style="font-size:68px;line-height:1">${goal}</span>
+        <span class="money" style="font-size:68px;line-height:1">${goal}</span>
         <span class="label">${t().repsPerDayLong}</span>
         <p class="muted">${t().breakdown(p.maxReps, SETS_PER_DAY[p.level])}</p>
         <div class="card" style="width:100%;margin-top:16px;display:grid;gap:10px">
@@ -790,27 +947,6 @@ function speak(text) {
   utterance.rate = 1.1;
   speechSynthesis.cancel();
   speechSynthesis.speak(utterance);
-}
-
-function chooseExercise() {
-  return new Promise((resolve) => {
-    const backdrop = document.createElement("div");
-    backdrop.className = "sheet-bg";
-    backdrop.innerHTML = `
-      <div class="sheet">
-        <span class="display" style="font-size:22px">${t().practice}</span>
-        <button class="btn" data-pick="pushups">${t().exercises.pushups}</button>
-        <button class="btn ghost" data-pick="squats">${t().exercises.squats}</button>
-        <button class="btn ghost" data-pick="">${t().cancel}</button>
-      </div>`;
-    backdrop.addEventListener("click", (e) => {
-      const picked = e.target.closest("[data-pick]");
-      if (!picked && e.target !== backdrop) return;
-      backdrop.remove();
-      resolve(picked?.dataset.pick || null);
-    });
-    document.body.append(backdrop);
-  });
 }
 
 /// goals = [{ exercise, target, start }]; комбо считает оба упражнения параллельно.
@@ -1062,13 +1198,15 @@ function openCreate() {
   const seg = (field, items) => `<div class="seg" data-seg="${field}">${items
     .map(([value, label]) => `<button data-value="${value}" class="${String(draft[field]) === String(value) ? "on" : ""}">${label}</button>`).join("")}</div>`;
 
-  // Степперы норм: одиночный режим — один, комбо — по одному на упражнение.
-  const stepperRows = () => {
+  // Нормы: ввод с клавиатуры, ± — точная подстройка шагом 10 (как в iOS).
+  const repsRows = () => {
     const exercises = draft.mode === "combo" ? ["pushups", "squats"] : [draft.mode];
     return exercises.map((exercise) => `
-      <div class="stepper" style="margin-top:6px">
-        ${draft.mode === "combo" ? `<span class="label" style="letter-spacing:0">${t().exercises[exercise]}</span>` : ""}
-        <button data-reps="-10" data-ex="${exercise}">−</button><span>${draft.reps[exercise]}</span><button data-reps="10" data-ex="${exercise}">+</button>
+      <div class="stepper">
+        <span class="stepper-label">${t().exercises[exercise]}</span>
+        <button data-reps="-10" data-ex="${exercise}">−</button>
+        <input class="nr-input" type="number" inputmode="numeric" data-reps-input="${exercise}" value="${draft.reps[exercise]}" />
+        <button data-reps="10" data-ex="${exercise}">+</button>
       </div>`).join("");
   };
 
@@ -1076,24 +1214,32 @@ function openCreate() {
     backdrop.innerHTML = `
       <div class="sheet">
         <div class="row between">
-          <span class="display" style="font-size:22px">${t().newChallenge}</span>
+          <span class="card-title" style="font-size:22px">${t().newChallenge}</span>
           <button class="icon-btn" data-cancel>✕</button>
         </div>
-        <div class="field"><span class="label">${t().title}</span>
-          <input class="text-input" data-title value="${esc(draft.title)}" placeholder="100 Push-ups / 30 Days" /></div>
-        <div class="field"><span class="label">${t().exercise}</span>
-          ${seg("mode", [["pushups", t().exercises.pushups], ["squats", t().exercises.squats], ["combo", t().comboName]])}</div>
-        <div class="field"><span class="label">${t().repsPerDayField}</span>
-          ${stepperRows()}</div>
-        <div class="field"><span class="label">${t().duration}</span>
-          <input class="text-input" type="number" inputmode="numeric" min="1" max="365" data-days value="${draft.durationDays}" /></div>
-        <div class="field"><span class="label">${t().missedDays}</span>
+        <input class="text-input" data-title value="${esc(draft.title)}" placeholder="100 Push-ups / 30 Days" />
+        <span class="label" style="margin-top:4px">${t().exercise}</span>
+        ${seg("mode", [["pushups", t().exercises.pushups], ["squats", t().exercises.squats], ["combo", t().comboName]])}
+        ${repsRows()}
+        <span class="label" style="margin-top:4px">${t().scheduleSection}</span>
+        <div class="stepper">
+          <span class="stepper-label">${t().duration}</span>
+          <button data-dstep="-1">−</button>
+          <input class="nr-input" type="number" inputmode="numeric" data-days value="${draft.durationDays}" />
+          <button data-dstep="1">+</button>
+        </div>
+        <div class="field"><span class="label" style="font-size:10px;letter-spacing:.6px">${t().missedDays}</span>
           ${seg("missPolicy", Object.entries(t().missNames))}</div>
-        <div class="field"><span class="label">${t().buyIn}</span>
-          ${seg("buyIn", [10, 25, 50, 100].map((b) => [b, money(b)]))}
-          <span class="muted" style="font-size:13px">${t().buyInNote}</span></div>
-        <div class="field"><span class="label">${t().publicChallenge}</span>
+        <div class="field"><span class="label" style="font-size:10px;letter-spacing:.6px">${t().publicChallenge}</span>
           ${seg("isPublic", [[true, t().isPublic], [false, t().isPrivate]])}</div>
+        <span class="label" style="margin-top:4px">${t().buyIn}</span>
+        <div class="stepper">
+          <span class="stepper-label">${curSymbol(state.currencyUSD ? "USD" : localCurrency())}</span>
+          <button data-bstep="-10">−</button>
+          <input class="nr-input" type="number" inputmode="numeric" data-buyin value="${draft.buyIn}" />
+          <button data-bstep="10">+</button>
+        </div>
+        <span class="muted" style="font-size:13px">${t().buyInNote}</span>
         <button class="btn" data-submit ${draft.title.trim() ? "" : "disabled style=opacity:.4"}>${t().create}</button>
       </div>`;
   };
@@ -1108,6 +1254,13 @@ function openCreate() {
     }
     if (e.target.matches("[data-days]")) {
       draft.durationDays = Math.min(365, Math.max(1, Number(e.target.value) || 30));
+    }
+    if (e.target.matches("[data-buyin]")) {
+      draft.buyIn = Math.min(10000, Math.max(1, Number(e.target.value) || 50));
+    }
+    if (e.target.matches("[data-reps-input]")) {
+      const exercise = e.target.dataset.repsInput;
+      draft.reps[exercise] = Math.min(500, Math.max(1, Number(e.target.value) || 1));
     }
   });
 
@@ -1125,7 +1278,15 @@ function openCreate() {
     const stepButton = e.target.closest("[data-reps]");
     if (stepButton) {
       const exercise = stepButton.dataset.ex;
-      draft.reps[exercise] = Math.min(500, Math.max(10, draft.reps[exercise] + Number(stepButton.dataset.reps)));
+      draft.reps[exercise] = Math.min(500, Math.max(1, draft.reps[exercise] + Number(stepButton.dataset.reps)));
+      return paint();
+    }
+    if (e.target.closest("[data-dstep]")) {
+      draft.durationDays = Math.min(365, Math.max(1, draft.durationDays + Number(e.target.closest("[data-dstep]").dataset.dstep)));
+      return paint();
+    }
+    if (e.target.closest("[data-bstep]")) {
+      draft.buyIn = Math.min(10000, Math.max(1, draft.buyIn + Number(e.target.closest("[data-bstep]").dataset.bstep)));
       return paint();
     }
 
@@ -1167,6 +1328,8 @@ app.addEventListener("click", (e) => {
     if (step === LAST_STEP) {
       state.dailyGoal = dailyGoalFor(state.profile.level, state.profile.maxReps);
       state.onboarded = true;
+      // Первый замер — точка отсчёта из онбординга.
+      state.measurements = [{ date: dayKey(), weight: state.profile.weight, maxReps: state.profile.maxReps }];
       save();
     } else step++;
     return render();
@@ -1178,6 +1341,35 @@ app.addEventListener("click", (e) => {
     return render();
   }
 
+  // Профиль: ± у числовых полей и сегменты пол/уровень.
+  const prof = hit("[data-prof]");
+  if (prof) {
+    const [field, delta] = prof.dataset.prof.split(":");
+    const [min, max] = PROF_LIMITS[field];
+    state.profile[field] = Math.min(max, Math.max(min, state.profile[field] + Number(delta)));
+    state.dailyGoal = dailyGoalFor(state.profile.level, state.profile.maxReps);
+    save();
+    return render();
+  }
+  const profSet = hit("[data-profset]");
+  if (profSet) {
+    const [field, value] = profSet.dataset.profset.split(":");
+    state.profile[field] = value;
+    state.dailyGoal = dailyGoalFor(state.profile.level, state.profile.maxReps);
+    save();
+    return render();
+  }
+
+  // ▶ на карточке и кнопки тренировки — раньше data-open: ▶ лежит внутри карточки.
+  const sessionButton = hit("[data-session]");
+  if (sessionButton) {
+    const c = byId(sessionButton.dataset.session);
+    return openSession({
+      goals: c.goals.map((g) => ({ exercise: g.exercise, target: g.repsPerDay, start: todayOf(c, g.exercise) })),
+      onDone: (counts) => { addReps(c, counts); render(); },
+    });
+  }
+
   // Список и детали.
   const open = hit("[data-open]");
   if (open) { detailId = open.dataset.open; return render(); }
@@ -1186,7 +1378,7 @@ app.addEventListener("click", (e) => {
   if (tab) { state.tab = tab.dataset.tab; detailId = null; save(); return render(); }
   if (hit("[data-create]")) return openCreate();
   if (hit("[data-reset]")) {
-    if (confirm(t().resetConfirm)) { localStorage.removeItem(KEY); location.reload(); }
+    if (confirm(t().resetConfirm)) { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); location.reload(); }
     return;
   }
 
@@ -1199,27 +1391,6 @@ app.addEventListener("click", (e) => {
 
   const joinButton = hit("[data-join]");
   if (joinButton) return openJoinSheet(byId(joinButton.dataset.join));
-
-  if (hit("[data-practice]")) {
-    chooseExercise().then((exercise) => {
-      if (exercise) {
-        openSession({
-          goals: [{ exercise, target: null, start: 0 }],
-          onDone: (counts) => { addReps(null, counts); render(); },
-        });
-      }
-    });
-    return;
-  }
-
-  const sessionButton = hit("[data-session]");
-  if (sessionButton) {
-    const c = byId(sessionButton.dataset.session);
-    return openSession({
-      goals: c.goals.map((g) => ({ exercise: g.exercise, target: g.repsPerDay, start: todayOf(c, g.exercise) })),
-      onDone: (counts) => { addReps(c, counts); render(); },
-    });
-  }
 });
 
 app.addEventListener("input", (e) => {
@@ -1228,6 +1399,14 @@ app.addEventListener("input", (e) => {
     const next = app.querySelector("[data-next]");
     next.toggleAttribute("disabled", !state.profile.name.trim());
     next.style.opacity = state.profile.name.trim() ? 1 : 0.4;
+  }
+  // Ручной ввод чисел в профиле: клампим, но не перерисовываем, пока печатает.
+  if (e.target.matches("[data-prof-input]")) {
+    const field = e.target.dataset.profInput;
+    const [min, max] = PROF_LIMITS[field];
+    state.profile[field] = Math.min(max, Math.max(min, Number(e.target.value) || min));
+    state.dailyGoal = dailyGoalFor(state.profile.level, state.profile.maxReps);
+    save();
   }
 });
 

@@ -1,6 +1,6 @@
 // Service worker: сеть первична (правки долетают сразу), кэш — фолбэк офлайна.
 // При изменении файлов поднять версию — старый кэш снесётся на activate.
-const CACHE = "fitstake-v1";
+const CACHE = "fitstake-v2";
 const SHELL = [
   "./",
   "index.html",
